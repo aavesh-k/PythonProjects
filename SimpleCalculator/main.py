@@ -10,14 +10,14 @@ class NotAOperation(Exception):
 
 while True:
     try:
-        operation = input("Enter the operation you want to perform : ")
+        operation = input("Enter the operation you want to perform ('q' to quit) : ")
 
-        if operation == 'q':
+        if operation.lower() == 'q':
             print("\n* Calculator Closed! Goodbye! *\n")
             break
 
         if operation not in ['+', '-', '*', '/', 'q']:
-            raise NotAOperation("Operation supported '+', '-', '*', '/'")
+            raise NotAOperation("Operation supported '+', '-', '*', '/', 'q'")
         
         inp1 = int(input("Enter first number : "))
         inp2 = int(input("Enter second number : "))
